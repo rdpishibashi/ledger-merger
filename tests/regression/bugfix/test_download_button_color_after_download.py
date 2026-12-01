@@ -11,11 +11,15 @@
 `st.session_state["downloaded_once"]` を直接シードして `type` の分岐のみを検証する。
 """
 
+import os
 from streamlit.testing.v1 import AppTest
+
+# app.py はプロジェクト直下。AppTest.from_file() の相対パスは呼び出したテストファイルの場所から解決されるので、絶対パスで渡す
+APP_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "app.py")
 
 
 def _run(**session_state_overrides):
-    at = AppTest.from_file("app.py", default_timeout=10)
+    at = AppTest.from_file(APP_PATH, default_timeout=10)
     at.session_state["final_zip_bytes"] = b"dummy-zip"
     at.session_state["merged_count"] = 1
     at.session_state["group_summary_count"] = 0

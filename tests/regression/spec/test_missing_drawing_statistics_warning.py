@@ -11,8 +11,12 @@
 として保持し、削除はしない。
 """
 
+import os
 import pytest
 from streamlit.testing.v1 import AppTest
+
+# app.py はプロジェクト直下。AppTest.from_file() の相対パスは呼び出したテストファイルの場所から解決されるので、絶対パスで渡す
+APP_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "app.py")
 
 pytestmark = pytest.mark.skip(
     reason="2026-09、警告対象の「図面統計を持たない台帳」機能ごとapp.pyから削除された"
@@ -22,7 +26,7 @@ pytestmark = pytest.mark.skip(
 
 
 def _run(**session_state_overrides):
-    at = AppTest.from_file("app.py", default_timeout=10)
+    at = AppTest.from_file(APP_PATH, default_timeout=10)
     for key, value in session_state_overrides.items():
         at.session_state[key] = value
     at.run()

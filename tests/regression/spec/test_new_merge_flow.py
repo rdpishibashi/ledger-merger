@@ -20,7 +20,11 @@
 実ブラウザでの確認に委ねる（`tests/regression/README.md` 参照）。
 """
 
+import os
 from streamlit.testing.v1 import AppTest
+
+# app.py はプロジェクト直下。AppTest.from_file() の相対パスは呼び出したテストファイルの場所から解決されるので、絶対パスで渡す
+APP_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "app.py")
 
 
 # 手動アップロード欄のキャプションを識別する文字列。ZIPアップローダ側のキャプション
@@ -32,7 +36,7 @@ _MANUAL_UPLOADER_CAPTION = "統合図面管理台帳.xlsxをアップロード"
 
 
 def _run(**session_state_overrides):
-    at = AppTest.from_file("app.py", default_timeout=10)
+    at = AppTest.from_file(APP_PATH, default_timeout=10)
     for key, value in session_state_overrides.items():
         at.session_state[key] = value
     at.run()
